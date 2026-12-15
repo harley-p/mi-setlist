@@ -1,0 +1,154 @@
+/* =========================================================
+   Mi Setlist · styles.css
+   Tokens en :root (C04) · Grid para el layout, Flex para filas (C02–C03) · mobile-first
+   ========================================================= */
+
+:root {
+  --color-fondo: #0f172a;
+  --color-panel: #1e293b;
+  --color-panel-suave: #273449;
+  --color-borde: #334155;
+  --color-texto: #e2e8f0;
+  --color-texto-suave: #94a3b8;
+  --color-acento: #22c55e;
+  --color-acento-oscuro: #16a34a;
+  --color-error: #f87171;
+  --fuente: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --espacio-sm: 8px;
+  --espacio-md: 16px;
+  --espacio-lg: 24px;
+  --radio: 12px;
+  --sombra: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--fuente);
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.4;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.cabecera {
+  text-align: center;
+  padding: var(--espacio-lg) var(--espacio-md) var(--espacio-sm);
+}
+.cabecera h1 { margin: 0; font-size: 2rem; }
+.cabecera p { margin: var(--espacio-sm) 0 0; color: var(--color-texto-suave); }
+
+/* Layout: una columna en móvil */
+.layout {
+  display: grid;
+  gap: var(--espacio-lg);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--espacio-md);
+}
+
+.panel {
+  background: var(--color-panel);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: var(--espacio-md);
+  box-shadow: var(--sombra);
+  align-self: start;
+}
+.panel h2 { margin: 0 0 var(--espacio-md); font-size: 1.15rem; }
+
+/* Formulario en una fila: el input crece, el botón no */
+.form-linea { display: flex; gap: var(--espacio-sm); }
+.form-linea input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--color-borde);
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-size: 1rem;
+}
+.form-linea input:focus { outline: 2px solid var(--color-acento); outline-offset: 1px; }
+
+.btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn:focus-visible { outline: 2px solid var(--color-texto); outline-offset: 2px; }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { cursor: not-allowed; opacity: 0.7; }
+.btn-primario { background: var(--color-acento); color: #052e16; }
+.btn-primario:hover:not(:disabled) { background: var(--color-acento-oscuro); }
+.btn-enlace { background: none; color: var(--color-acento); padding: 0; text-decoration: underline; }
+
+/* Estados de UI de la búsqueda */
+.estado {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-sm);
+  min-height: 2.5rem;
+  margin: var(--espacio-md) 0 var(--espacio-sm);
+  color: var(--color-texto-suave);
+}
+.estado-error { color: var(--color-error); }
+.estado-vacio { color: var(--color-texto); }
+
+.spinner {
+  width: 18px; height: 18px;
+  border: 3px solid var(--color-borde);
+  border-top-color: var(--color-acento);
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* Resultados */
+.resultados { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espacio-sm); }
+
+.cancion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: var(--espacio-sm);
+  border-radius: 10px;
+  background: var(--color-panel-suave);
+}
+.portada { border-radius: 6px; flex-shrink: 0; background: var(--color-borde); object-fit: cover; }
+.datos { flex: 1; min-width: 0; }
+.datos p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.titulo { font-weight: 600; }
+.detalle { font-size: 0.85rem; color: var(--color-texto-suave); }
+.duracion { font-size: 0.85rem; color: var(--color-texto-suave); font-variant-numeric: tabular-nums; }
+
+/* Aviso flotante */
+.aviso {
+  position: fixed;
+  left: 50%;
+  bottom: var(--espacio-lg);
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--color-texto);
+  color: var(--color-fondo);
+  font-weight: 600;
+  box-shadow: var(--sombra);
+}
+.aviso-error { background: var(--color-error); color: #450a0a; }
+.aviso-exito { background: var(--color-acento); color: #052e16; }

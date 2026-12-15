@@ -8,8 +8,29 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <h1>🎵 Mi Setlist</h1>
-  <p id="app"></p>
+  <header class="cabecera">
+    <h1>🎵 Mi Setlist</h1>
+    <p>Busca canciones en el catálogo de iTunes y arma tus playlists. Se guardan en este navegador.</p>
+  </header>
+
+  <main class="layout">
+    <!-- HU01 · Búsqueda -->
+    <section class="panel" aria-labelledby="titulo-busqueda">
+      <h2 id="titulo-busqueda">Buscar canciones</h2>
+      <form id="form-busqueda" class="form-linea" role="search">
+        <label for="termino" class="sr-only">Canción, artista o álbum</label>
+        <input id="termino" type="search" placeholder="Ej. Soda Stereo" autocomplete="off">
+        <button id="btn-buscar" type="submit" class="btn btn-primario">Buscar</button>
+      </form>
+      <!-- role="status": el lector de pantalla anuncia "Buscando…", "No encontramos…", etc. -->
+      <div id="estado-busqueda" class="estado" role="status" aria-live="polite"></div>
+      <ul id="resultados" class="resultados"></ul>
+    </section>
+  </main>
+
+  <!-- Avisos breves: validaciones y confirmaciones -->
+  <p id="aviso" class="aviso" role="status" aria-live="polite" hidden></p>
+
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

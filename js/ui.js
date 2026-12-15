@@ -1,0 +1,95 @@
+// =========================================================
+// Mi Setlist · ui.js — pintar el estado en pantalla
+// Solo LEE el estado y dibuja. Los eventos se conectan en app.js.
+// El texto que viene de iTunes o del usuario se pone con textContent (nunca como HTML).
+// =========================================================
+
+import { state } from "./state.js";
+
+const estadoBusqueda = document.querySelector("#estado-busqueda");
+const listaResultados = document.querySelector("#resultados");
+const botonBuscar = document.querySelector("#btn-buscar");
+const aviso = document.querySelector("#aviso");
+// Carátula de respaldo (un 🎵 dibujado en SVG) para canciones sin imagen
+const PORTADA_RESPALDO = "data:image/svg+xml," + encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='#334155'/><text x='50' y='64' font-size='44' text-anchor='middle'>🎵</text></svg>"
+);
+
+export function render() {
+  renderBusqueda();
+}
+
+
+// ---------------------------------------------------------
+// HU01 · Búsqueda con estados de UI
+// ---------------------------------------------------------
+function renderBusqueda() {
+  const { termino, estado, resultados, mensajeError } = state.busqueda;
+  const cargando = estado === "cargando";
+
+  // mientras carga, el botón se desactiva: evita búsquedas repetidas (rate limit)
+  botonBuscar.disabled = cargando;
+  botonBuscar.textContent = cargando ? "Buscando…" : "Buscar";
+
+  estadoBusqueda.className = `estado estado-${estado}`;
+  estadoBusqueda.innerHTML = "";
+
+  if (estado === "inicial") {
+    estadoBusqueda.textContent = "🔎 Busca una canción, un artista o un álbum para empezar.";
+  } else if (cargando) {
+    estadoBusqueda.innerHTML = `<span class="spinner" aria-hidden="true"></span><span class="texto"></span>`;
+    estadoBusqueda.querySelector(".texto").textContent = `Buscando “${termino}”…`;
+  } else if (estado === "vacio") {
+    estadoBusqueda.textContent = `🔍 No encontramos canciones para “${termino}”. Prueba con otro nombre.`;
+  } else if (estado === "error") {
+    estadoBusqueda.innerHTML = `<span class="texto"></span> <button type="button" class="btn btn-enlace" data-accion="reintentar">Reintentar</button>`;
+    estadoBusqueda.querySelector(".texto").textContent = `⚠️ ${mensajeError}`;
+  } else {
+    estadoBusqueda.textContent = `${resultados.length} resultado(s) para “${termino}”`;
+  }
+
+  // patrón render: limpiar → recorrer → crear → agregar
+  listaResultados.innerHTML = "";
+  if (estado !== "ok") return;
+  resultados.forEach(cancion => listaResultados.appendChild(crearItemResultado(cancion)));
+}
+
+function crearItemResultado(cancion) {
+
+  const item = document.createElement("li");
+  item.className = "cancion";
+  item.innerHTML = `
+    <img class="portada" width="56" height="56" loading="lazy" alt="">
+    <div class="datos">
+      <p class="titulo"></p>
+      <p class="detalle"></p>
+    </div>
+    <span class="duracion"></span>`;
+  llenarDatosCancion(item, cancion);
+  return item;
+}
+
+function llenarDatosCancion(item, cancion) {
+  const portada = item.querySelector(".portada");
+  portada.src = cancion.portada || PORTADA_RESPALDO;   // ?? no sirve aquí: "" no es null
+  portada.alt = cancion.portada ? `Carátula de ${cancion.album || cancion.titulo}` : "";
+  item.querySelector(".titulo").textContent = cancion.titulo;
+  item.querySelector(".detalle").textContent = cancion.album
+    ? `${cancion.artista} · ${cancion.album}`
+    : cancion.artista;
+  item.querySelector(".duracion").textContent = cancion.duracionTexto();
+}
+
+
+// ---------------------------------------------------------
+// Aviso breve (validaciones y confirmaciones)
+// ---------------------------------------------------------
+let temporizadorAviso = null;
+
+export function mostrarAviso(texto, tipo = "info") {
+  aviso.textContent = texto;
+  aviso.className = `aviso aviso-${tipo}`;
+  aviso.hidden = false;
+  clearTimeout(temporizadorAviso);
+  temporizadorAviso = setTimeout(() => { aviso.hidden = true; }, 3500);
+}
