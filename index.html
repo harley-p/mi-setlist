@@ -46,6 +46,17 @@
     <button id="btn-empezar-de-cero" type="button" class="btn btn-primario">Empezar de cero</button>
   </div>
 
+  <!-- HU05 · Modal de confirmación propio (empieza oculto) -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-texto" hidden>
+    <div class="modal-caja">
+      <p id="modal-texto">¿Seguro?</p>
+      <div class="modal-botones">
+        <button id="modal-cancelar" type="button" class="btn btn-secundario">Cancelar</button>
+        <button id="modal-confirmar" type="button" class="btn btn-peligro-solido">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Avisos breves: validaciones y confirmaciones -->
   <p id="aviso" class="aviso" role="status" aria-live="polite" hidden></p>
 

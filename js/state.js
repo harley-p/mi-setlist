@@ -96,6 +96,18 @@ export function agregarCancion(cancion) {
 
 
 // ---------------------------------------------------------
+// HU05 · Quitar una canción de la playlist activa (inmutable: .map + .filter)
+// ---------------------------------------------------------
+export function quitarCancion(cancionId) {
+  state.playlists = state.playlists.map(playlist =>
+    playlist.id === state.playlistActivaId
+      ? { ...playlist, canciones: playlist.canciones.filter(cancion => cancion.id !== cancionId) }
+      : playlist
+  );
+}
+
+
+// ---------------------------------------------------------
 // HU04 · Reemplazar el estado con lo que se cargó de localStorage
 // ---------------------------------------------------------
 export function restaurar({ playlists, playlistActivaId }) {

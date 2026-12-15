@@ -7,10 +7,10 @@ import {
   state, iniciarBusqueda, recibirResultados, registrarError,
   crearPlaylist, existePlaylist, activarPlaylist,
   agregarCancion, playlistActiva,
-  restaurar
+  restaurar, quitarCancion
 } from "./state.js";
 import { buscarCanciones } from "./api.js";
-import { render, mostrarAviso, mostrarBannerDanado, ocultarBannerDanado } from "./ui.js";
+import { render, mostrarAviso, mostrarBannerDanado, ocultarBannerDanado, pedirConfirmacion } from "./ui.js";
 import { guardar, cargar } from "./storage.js";
 
 // Contrato: cada cambio de estado termina en guardar() → render(). Siempre ese orden.
@@ -120,6 +120,30 @@ document.querySelector("#resultados").addEventListener("click", function (evento
   }
   actualizar();
   mostrarAviso(`“${cancion.titulo}” se agregó a “${playlistActiva().nombre}”.`, "exito");
+});
+
+
+// ---------------------------------------------------------
+// Playlist activa: un solo listener (delegación) para todos sus botones
+// ---------------------------------------------------------
+const seccionActiva = document.querySelector("#playlist-activa");
+
+seccionActiva.addEventListener("click", function (evento) {
+  const boton = evento.target.closest("[data-accion]");
+  const activa = playlistActiva();
+  if (!boton || !activa) return;
+  const accion = boton.dataset.accion;
+
+  // HU05 · quitar una canción, con confirmación
+  if (accion === "quitar") {
+    const cancion = activa.canciones.find(c => c.id === Number(boton.dataset.id));
+    if (!cancion) return;
+    pedirConfirmacion(`¿Quitar “${cancion.titulo}” de “${activa.nombre}”?`, function () {
+      quitarCancion(cancion.id);
+      actualizar();
+      mostrarAviso(`Se quitó “${cancion.titulo}”.`, "exito");
+    }, "Quitar");
+  }
 });
 
 

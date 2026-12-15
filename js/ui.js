@@ -163,6 +163,16 @@ function renderPlaylistActiva() {
     llenarDatosCancion(item, cancion);
     // Auditoría CR-01: una canción guardada sin fecha (null) ya no rompe el render
     if (cancion.agregadaEl) item.title = `Agregada el ${cancion.agregadaEl.toLocaleDateString("es-PE")}`;
+
+    // HU05 · quitar (pide confirmación en el modal propio)
+    const quitar = document.createElement("button");
+    quitar.type = "button";
+    quitar.className = "btn btn-icono btn-quitar";
+    quitar.dataset.accion = "quitar";
+    quitar.dataset.id = cancion.id;
+    quitar.textContent = "✕";
+    quitar.setAttribute("aria-label", `Quitar ${cancion.titulo} de la playlist`);
+    item.appendChild(quitar);
     lista.appendChild(item);
   });
   seccionActiva.appendChild(lista);
@@ -194,3 +204,45 @@ export function mostrarBannerDanado() {
 export function ocultarBannerDanado() {
   bannerDanado.hidden = true;
 }
+
+
+// ---------------------------------------------------------
+// HU05 · Modal de confirmación PROPIO y reutilizable (patrón de C16, nada de confirm())
+// ---------------------------------------------------------
+const modal = document.querySelector("#modal");
+const modalTexto = document.querySelector("#modal-texto");
+const modalConfirmar = document.querySelector("#modal-confirmar");
+const modalCancelar = document.querySelector("#modal-cancelar");
+let accionPendiente = null;   // QUÉ hacer si el usuario confirma (una función)
+let focoAnterior = null;      // A11y: a dónde vuelve el foco al cerrar
+
+export function pedirConfirmacion(mensaje, accion, textoBoton = "Confirmar") {
+  modalTexto.textContent = mensaje;
+  modalConfirmar.textContent = textoBoton;
+  accionPendiente = accion;
+  focoAnterior = document.activeElement;
+  modal.hidden = false;
+  modalCancelar.focus();        // el foco empieza en la opción SEGURA
+}
+
+function cerrarModal() {
+  modal.hidden = true;
+  accionPendiente = null;
+  if (focoAnterior?.isConnected) focoAnterior.focus();   // el botón pudo desaparecer con el render
+}
+
+modalCancelar.addEventListener("click", cerrarModal);
+
+modalConfirmar.addEventListener("click", function () {
+  const accion = accionPendiente;   // se guarda antes: cerrarModal() la limpia
+  cerrarModal();
+  if (accion) accion();
+});
+
+// Cerrar con clic en el fondo oscuro o con Escape
+modal.addEventListener("click", function (evento) {
+  if (evento.target === modal) cerrarModal();
+});
+document.addEventListener("keydown", function (evento) {
+  if (evento.key === "Escape" && !modal.hidden) cerrarModal();
+});

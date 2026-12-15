@@ -216,3 +216,44 @@ body {
 }
 .banner-danado p { margin: 0; }
 .banner-danado[hidden] { display: none; }
+
+
+/* ---------- HU05 · Modal y quitar ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espacio-md);
+  background: rgba(2, 6, 23, 0.7);
+}
+.modal[hidden] { display: none; }
+.modal-caja {
+  width: min(380px, 100%);
+  padding: var(--espacio-lg);
+  border-radius: 16px;
+  background: var(--color-panel);
+  border: 1px solid var(--color-borde);
+  box-shadow: var(--sombra);
+  text-align: center;
+}
+.modal-caja p { margin: 0 0 var(--espacio-lg); }
+.modal-botones { display: flex; justify-content: center; gap: var(--espacio-sm); }
+.btn-peligro-solido { background: var(--color-error); color: #450a0a; }
+.btn-peligro-solido:hover { background: #ef4444; }
+
+.btn-icono {
+  width: 32px; height: 32px;
+  padding: 0;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-texto-suave);
+  border: 1px solid var(--color-borde);
+}
+.btn-quitar:hover { color: var(--color-error); border-color: var(--color-error); }
+/* los textos con nowrap no deben ensanchar la fila: el título se recorta con "…" */
+.resultados > li, .canciones-playlist > li { min-width: 0; }
+.cancion-mini { gap: 8px; }

@@ -33,7 +33,7 @@ mi-setlist/
 │   ├── state.js          ← estado central y funciones que lo cambian
 │   ├── api.js            ← fetch a iTunes + adaptador
 │   ├── storage.js        ← localStorage con try/catch
-│   ├── ui.js             ← render(), avisos
+│   ├── ui.js             ← render(), avisos, modal de confirmación
 │   └── models/Cancion.js ← class Cancion
 ├── HISTORIAS.md          ← mis 8 historias de usuario
 ├── SPRINTS.md            ← plan de 2 sprints
@@ -65,5 +65,6 @@ Las 8 HUs con sus criterios de aceptación están en [HISTORIAS.md](HISTORIAS.md
 - **Adaptador:** `api.js` traduce `trackName`, `artistName`, `artworkUrl100`… a la clase `Cancion`. El resto de la app no conoce la forma de iTunes.
 - **CRUD inmutable:** agregar crea arrays nuevos con spread y `.map`; los ids de playlist usan `crypto.randomUUID()`.
 - **Persistencia robusta:** `storage.js` envuelve `JSON.parse` en `try/catch`, valida cada campo y reconstruye `Date` y `Cancion` al cargar. Si los datos están dañados, la app muestra **Empezar de cero** en vez de quedarse en blanco (auditoría CR-01/CR-02).
+- **Modal propio y reutilizable:** `pedirConfirmacion(mensaje, accion)` guarda qué hacer en una función; el mismo modal sirve para quitar canciones y eliminar playlists.
 
 La auditoría y el plan de pruebas están en [SPRINTS.md](SPRINTS.md#code-review--auditoría-del-sprint-1-clase-19).
