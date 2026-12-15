@@ -4,7 +4,7 @@
 // El texto que viene de iTunes o del usuario se pone con textContent (nunca como HTML).
 // =========================================================
 
-import { state, playlistActiva } from "./state.js";
+import { state, playlistActiva, estaEnPlaylist } from "./state.js";
 
 const estadoBusqueda = document.querySelector("#estado-busqueda");
 const listaResultados = document.querySelector("#resultados");
@@ -59,6 +59,8 @@ function renderBusqueda() {
 }
 
 function crearItemResultado(cancion) {
+  const activa = playlistActiva();
+  const yaEsta = activa ? estaEnPlaylist(activa, cancion.id) : false;
 
   const item = document.createElement("li");
   item.className = "cancion";
@@ -70,6 +72,19 @@ function crearItemResultado(cancion) {
     </div>
     <span class="duracion"></span>`;
   llenarDatosCancion(item, cancion);
+
+  // HU03 · data-id: la delegación de eventos sabe qué canción se pulsó
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.className = yaEsta ? "btn btn-agregada" : "btn btn-agregar";
+  boton.dataset.accion = "agregar";
+  boton.dataset.id = cancion.id;
+  boton.disabled = yaEsta;
+  boton.textContent = yaEsta ? "✓ En la playlist" : "+ Agregar";
+  boton.setAttribute("aria-label", yaEsta
+    ? `${cancion.titulo} ya está en la playlist`
+    : `Agregar ${cancion.titulo} a la playlist`);
+  item.appendChild(boton);
   return item;
 }
 
@@ -128,6 +143,26 @@ function renderPlaylistActiva() {
     seccionActiva.appendChild(vacio);
     return;
   }
+
+  // HU03 · las canciones de la playlist activa, en el orden en que se agregaron
+  const lista = document.createElement("ol");
+  lista.className = "canciones-playlist";
+  activa.canciones.forEach(cancion => {
+    const item = document.createElement("li");
+    item.className = "cancion cancion-mini";
+    item.innerHTML = `
+      <img class="portada" width="40" height="40" loading="lazy" alt="">
+      <div class="datos">
+        <p class="titulo"></p>
+        <p class="detalle"></p>
+      </div>
+      <span class="duracion"></span>`;
+    llenarDatosCancion(item, cancion);
+    // agregadaEl es un Date (al cargar se rehidrata: si no, toLocaleDateString fallaría)
+    item.title = `Agregada el ${cancion.agregadaEl.toLocaleDateString("es-PE")}`;
+    lista.appendChild(item);
+  });
+  seccionActiva.appendChild(lista);
 }
 
 

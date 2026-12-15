@@ -5,7 +5,8 @@
 
 import {
   state, iniciarBusqueda, recibirResultados, registrarError,
-  crearPlaylist, existePlaylist, activarPlaylist
+  crearPlaylist, existePlaylist, activarPlaylist,
+  agregarCancion, playlistActiva
 } from "./state.js";
 import { buscarCanciones } from "./api.js";
 import { render, mostrarAviso } from "./ui.js";
@@ -87,6 +88,32 @@ document.querySelector("#lista-playlists").addEventListener("click", function (e
   if (!boton) return;
   activarPlaylist(boton.dataset.id);
   actualizar();
+});
+
+
+// ---------------------------------------------------------
+// HU03 · Agregar una canción de los resultados a la playlist activa
+// ---------------------------------------------------------
+document.querySelector("#resultados").addEventListener("click", function (evento) {
+  const boton = evento.target.closest("[data-accion='agregar']");
+  if (!boton) return;
+
+  const id = Number(boton.dataset.id);   // dataset siempre es texto; trackId es número
+  const cancion = state.busqueda.resultados.find(resultado => resultado.id === id);
+  if (!cancion) return;
+
+  const resultado = agregarCancion(cancion);
+  if (resultado === "sin-playlist") {
+    mostrarAviso("Primero crea o elige una playlist.", "error");
+    document.querySelector("#nombre-playlist").focus();
+    return;
+  }
+  if (resultado === "duplicada") {
+    mostrarAviso(`“${cancion.titulo}” ya está en “${playlistActiva().nombre}”.`, "error");
+    return;
+  }
+  actualizar();
+  mostrarAviso(`“${cancion.titulo}” se agregó a “${playlistActiva().nombre}”.`, "exito");
 });
 
 

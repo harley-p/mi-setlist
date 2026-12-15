@@ -3,6 +3,8 @@
 // Sin DOM y sin localStorage. Todo cambio crea datos NUEVOS (CRUD inmutable).
 // =========================================================
 
+import { Cancion } from "./models/Cancion.js";
+
 export const state = {
   // Búsqueda: es temporal, NO se guarda en localStorage
   busqueda: {
@@ -64,4 +66,28 @@ export function activarPlaylist(id) {
 
 export function playlistActiva() {
   return state.playlists.find(playlist => playlist.id === state.playlistActivaId) ?? null;
+}
+
+
+// ---------------------------------------------------------
+// HU03 · Agregar canciones (sin duplicados)
+// ---------------------------------------------------------
+export function estaEnPlaylist(playlist, cancionId) {
+  return playlist.canciones.some(cancion => cancion.id === cancionId);
+}
+
+// Devuelve qué pasó, para que app.js decida qué aviso mostrar
+export function agregarCancion(cancion) {
+  const activa = playlistActiva();
+  if (!activa) return "sin-playlist";
+  if (estaEnPlaylist(activa, cancion.id)) return "duplicada";   // decisión: no se repite
+
+  // copia nueva con la fecha en que se agregó (el resultado de búsqueda no se toca)
+  const copia = new Cancion({ ...cancion, agregadaEl: new Date() });
+  state.playlists = state.playlists.map(playlist =>
+    playlist.id === activa.id
+      ? { ...playlist, canciones: [...playlist.canciones, copia] }
+      : playlist
+  );
+  return "agregada";
 }
