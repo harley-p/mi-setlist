@@ -4,7 +4,7 @@
 // =========================================================
 
 export class Cancion {
-  constructor({ id, titulo, artista, album = "", portada = "", duracionMs = 0, genero = "", agregadaEl = null }) {
+  constructor({ id, titulo, artista, album = "", portada = "", duracionMs = 0, genero = "", preview = "", agregadaEl = null }) {
     this.id = id;                   // trackId de iTunes: sirve para no repetir canciones
     this.titulo = titulo;
     this.artista = artista;
@@ -12,6 +12,7 @@ export class Cancion {
     this.portada = portada;         // URL de la carátula (100x100)
     this.duracionMs = duracionMs;   // se guarda en milisegundos; se formatea solo al mostrar
     this.genero = genero;
+    this.preview = preview;         // HU10 · URL del fragmento de 30 s ("" si iTunes no lo da)
     this.agregadaEl = agregadaEl;   // Date: cuándo se agregó a una playlist (null en los resultados)
   }
 

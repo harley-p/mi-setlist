@@ -81,3 +81,17 @@ La IA diseñó las pruebas; el veredicto sale de la pantalla. La columna **Resul
 ### Plan del Sprint 2 (v2)
 
 Las HUs no cambian: HU05–HU08 y las 2 propias. Se agregaron CR-02, CR-03 y CR-04 como ítems (ya resueltos).
+
+## Estado real al cierre del Sprint 2
+
+| HU | Logrado | Commit |
+|---|---|---|
+| Auditoría | ✅ CR-01 a CR-04 corregidos | `fix: hallazgos de la auditoría del Sprint 1` |
+| HU05 · Quitar canciones (modal propio) | ✅ | `feat: HU05 quitar canciones con modal de confirmación` |
+| HU06 · Renombrar y eliminar playlists | ✅ | `feat: HU06 renombrar y eliminar playlists` |
+| HU07 · Estadísticas | ✅ | `feat: HU07 estadísticas de la playlist` |
+| HU08 · Ordenar | ✅ | `feat: HU08 ordenar canciones sin mutar el estado` |
+| HU09 · Compartir por WhatsApp (propia) | ✅ | `feat: HU09 compartir playlist por WhatsApp` |
+| HU10 · Preview de 30 s (propia) | ✅ | `feat: HU10 escuchar el preview de 30 segundos` |
+
+**MVP completo.** Pendiente antes del Demo Day: segunda pasada de auditoría con Copilot sobre los archivos del Sprint 2.

@@ -51,13 +51,14 @@ Las 8 HUs con sus criterios de aceptación están en [HISTORIAS.md](HISTORIAS.md
 | 2 | HU05 Quitar canciones · HU06 Renombrar/eliminar · HU07 Estadísticas · HU08 Ordenar |
 | Propias | HU09 Compartir por WhatsApp · HU10 Escuchar el preview |
 
-## Cómo se usa (Sprint 1)
+## Cómo se usa
 
-1. Escribe un artista o una canción (ej. **Soda Stereo**) y pulsa **Buscar**.
+1. Escribe un artista o una canción (ej. **Soda Stereo**) y pulsa **Buscar**. Pulsa **▶** para escuchar 30 segundos.
 2. En **Mis playlists**, crea una playlist (ej. **Road trip**): queda activa, resaltada en verde.
 3. Pulsa **+ Agregar** en los resultados: la canción va a la playlist activa. Si ya está, el botón dice **✓ En la playlist**.
-4. Haz clic en otra playlist para cambiar la activa.
-5. Recarga la página: tus playlists siguen ahí.
+4. En la playlist activa ves el resumen (canciones · duración · artista más repetido). Puedes ordenarla, quitar canciones con **✕**, **Renombrar** o **Eliminar** la playlist. Lo irreversible pide confirmación.
+5. Pulsa **📲 Compartir** para enviarla por WhatsApp.
+6. Recarga la página: todo sigue ahí. Si los datos guardados se dañan, la app ofrece **Empezar de cero**.
 
 ## Decisiones técnicas
 
@@ -68,5 +69,6 @@ Las 8 HUs con sus criterios de aceptación están en [HISTORIAS.md](HISTORIAS.md
 - **Persistencia robusta:** `storage.js` envuelve `JSON.parse` en `try/catch`, valida cada campo y reconstruye `Date` y `Cancion` al cargar. Si los datos están dañados, la app muestra **Empezar de cero** en vez de quedarse en blanco (auditoría CR-01/CR-02).
 - **Modal propio y reutilizable:** `pedirConfirmacion(mensaje, accion)` guarda qué hacer en una función; el mismo modal sirve para quitar canciones y eliminar playlists.
 - **Estadísticas y orden sin mutar:** funciones puras con `reduce` y `[...canciones].sort(...)`; el orden se guarda.
+- **Un solo reproductor:** un único `Audio` para toda la app, así nunca suenan dos previews a la vez.
 
 La auditoría y el plan de pruebas están en [SPRINTS.md](SPRINTS.md#code-review--auditoría-del-sprint-1-clase-19).

@@ -291,3 +291,8 @@ body {
   color: var(--color-texto);
   font: inherit;
 }
+
+
+/* ---------- HU10 · Preview ---------- */
+.btn-icono[data-accion="preview"]:hover { color: var(--color-acento); border-color: var(--color-acento); }
+.btn-icono.sonando, .btn-icono.sonando:hover { color: #052e16; background: var(--color-acento); border-color: var(--color-acento); font-size: 0.7rem; letter-spacing: -1px; }

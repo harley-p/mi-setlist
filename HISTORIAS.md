@@ -122,7 +122,7 @@ Ideas que consideré (Clase 19): escuchar el preview, compartir por WhatsApp, fi
 - El mensaje trae el nombre de la playlist, la cantidad de canciones, la duración total y la lista "1. Canción – Artista".
 - Las canciones van en el mismo orden que estoy viendo en pantalla.
 
-### HU10 · Escuchar el preview antes de agregar ⏳ se implementa antes del Demo Day
+### HU10 · Escuchar el preview antes de agregar ✅ implementada
 **Como** oyente, **quiero** escuchar un fragmento de la canción **para** asegurarme de que es la que busco antes de agregarla.
 
 - Cada resultado (y cada canción de la playlist) que tenga fragmento muestra un botón **▶**.

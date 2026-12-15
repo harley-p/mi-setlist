@@ -21,6 +21,7 @@ export const state = {
   playlistActivaId: null,   // a esta playlist va lo que agregas (decisión de producto)
   renombrando: false,       // HU06 · ¿se muestra el formulario de renombrar? (no se guarda)
   orden: "agregado",        // HU08 · un solo orden para todas las playlists (decisión) · se guarda
+  reproduciendoId: null,    // HU10 · id de la canción cuyo preview suena (no se guarda)
 };
 
 
@@ -185,6 +186,18 @@ export function cancionesOrdenadas(canciones, orden = state.orden) {
 
 export function cambiarOrden(orden) {
   if (ORDENES.includes(orden)) state.orden = orden;
+}
+
+
+// ---------------------------------------------------------
+// HU10 · Qué preview está sonando (el audio en sí lo maneja app.js)
+// ---------------------------------------------------------
+export function marcarReproduciendo(cancionId) {
+  state.reproduciendoId = cancionId;
+}
+
+export function dejarDeReproducir() {
+  state.reproduciendoId = null;
 }
 
 

@@ -9,7 +9,8 @@ import {
   agregarCancion, playlistActiva,
   restaurar, quitarCancion,
   empezarRenombrar, terminarRenombrar, renombrarPlaylist, eliminarPlaylist,
-  cambiarOrden, cancionesOrdenadas, calcularEstadisticas
+  cambiarOrden, cancionesOrdenadas, calcularEstadisticas,
+  marcarReproduciendo, dejarDeReproducir
 } from "./state.js";
 import { buscarCanciones } from "./api.js";
 import { render, mostrarAviso, mostrarBannerDanado, ocultarBannerDanado, pedirConfirmacion } from "./ui.js";
@@ -109,6 +110,13 @@ document.querySelector("#lista-playlists").addEventListener("click", function (e
 // HU03 · Agregar una canción de los resultados a la playlist activa
 // ---------------------------------------------------------
 document.querySelector("#resultados").addEventListener("click", function (evento) {
+  const botonPreview = evento.target.closest("[data-accion='preview']");
+  if (botonPreview) {
+    const cancion = state.busqueda.resultados.find(resultado => resultado.id === Number(botonPreview.dataset.id));
+    if (cancion) alternarPreview(cancion);
+    return;
+  }
+
   const boton = evento.target.closest("[data-accion='agregar']");
   if (!boton) return;
 
@@ -147,6 +155,7 @@ seccionActiva.addEventListener("click", function (evento) {
     const cancion = activa.canciones.find(c => c.id === Number(boton.dataset.id));
     if (!cancion) return;
     pedirConfirmacion(`¿Quitar “${cancion.titulo}” de “${activa.nombre}”?`, function () {
+      if (state.reproduciendoId === cancion.id) detenerPreview();
       quitarCancion(cancion.id);
       actualizar();
       mostrarAviso(`Se quitó “${cancion.titulo}”.`, "exito");
@@ -183,6 +192,12 @@ seccionActiva.addEventListener("click", function (evento) {
     window.open(enlaceWhatsApp(texto), "_blank", "noopener");   // "noopener": esa pestaña no controla esta
     mostrarAviso("Abriendo WhatsApp: elige a quién enviársela.", "exito");
   }
+
+  // HU10 · preview desde la playlist
+  if (accion === "preview") {
+    const cancion = activa.canciones.find(c => c.id === Number(boton.dataset.id));
+    if (cancion) alternarPreview(cancion);
+  }
 });
 
 seccionActiva.addEventListener("submit", function (evento) {
@@ -207,6 +222,38 @@ seccionActiva.addEventListener("change", function (evento) {
   cambiarOrden(evento.target.value);
   actualizar();
   document.querySelector("#orden")?.focus();   // el foco vuelve al selector nuevo
+});
+
+
+// ---------------------------------------------------------
+// HU10 · Preview de 30 s: un solo reproductor para toda la app
+// ---------------------------------------------------------
+const reproductor = new Audio();
+
+function alternarPreview(cancion) {
+  if (state.reproduciendoId === cancion.id) {   // la misma canción: pausar
+    detenerPreview();
+    actualizar();
+    return;
+  }
+  reproductor.src = cancion.preview;
+  marcarReproduciendo(cancion.id);
+  actualizar();
+  reproductor.play().catch(function () {        // sin conexión o el navegador lo bloqueó
+    detenerPreview();
+    actualizar();
+    mostrarAviso("No se pudo reproducir el preview.", "error");
+  });
+}
+
+function detenerPreview() {
+  reproductor.pause();
+  dejarDeReproducir();
+}
+
+reproductor.addEventListener("ended", function () {   // terminaron los 30 s
+  dejarDeReproducir();
+  actualizar();
 });
 
 

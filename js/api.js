@@ -18,7 +18,8 @@ export function adaptarCancion(item) {
     album: item.collectionName ?? "",
     portada: item.artworkUrl100 ?? "",
     duracionMs: item.trackTimeMillis ?? 0,
-    genero: item.primaryGenreName ?? ""
+    genero: item.primaryGenreName ?? "",
+    preview: item.previewUrl ?? ""
   });
 }
 

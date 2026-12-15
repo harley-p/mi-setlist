@@ -77,6 +77,9 @@ function crearItemResultado(cancion) {
     <span class="duracion"></span>`;
   llenarDatosCancion(item, cancion);
 
+  // HU10 · ▶ escuchar el preview antes de agregar
+  if (cancion.preview) item.appendChild(crearBotonPreview(cancion));
+
   // HU03 · data-id: la delegación de eventos sabe qué canción se pulsó
   const boton = document.createElement("button");
   boton.type = "button";
@@ -101,6 +104,18 @@ function llenarDatosCancion(item, cancion) {
     ? `${cancion.artista} · ${cancion.album}`
     : cancion.artista;
   item.querySelector(".duracion").textContent = cancion.duracionTexto();
+}
+
+function crearBotonPreview(cancion) {
+  const sonando = state.reproduciendoId === cancion.id;
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.className = `btn btn-icono ${sonando ? "sonando" : ""}`;
+  boton.dataset.accion = "preview";
+  boton.dataset.id = cancion.id;
+  boton.textContent = sonando ? "❚❚" : "▶";
+  boton.setAttribute("aria-label", `${sonando ? "Pausar" : "Escuchar"} el preview de ${cancion.titulo}`);
+  return boton;
 }
 
 
@@ -165,6 +180,7 @@ function renderPlaylistActiva() {
     llenarDatosCancion(item, cancion);
     // Auditoría CR-01: una canción guardada sin fecha (null) ya no rompe el render
     if (cancion.agregadaEl) item.title = `Agregada el ${cancion.agregadaEl.toLocaleDateString("es-PE")}`;
+    if (cancion.preview) item.appendChild(crearBotonPreview(cancion));   // HU10
 
     // HU05 · quitar (pide confirmación en el modal propio)
     const quitar = document.createElement("button");

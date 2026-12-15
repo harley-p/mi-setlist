@@ -119,4 +119,4 @@ Herramienta: Claude (chat). Cada entrada dice para qué la usé, qué le pedí, 
 
 **Mi decisión:** implementar **las dos** primeras ya: **HU09 Compartir por WhatsApp** y **HU10 Escuchar el preview**. Son las que yo usaría. Compartir conecta con mi Gestor de Plantillas del Módulo 4: misma técnica `wa.me` + `encodeURIComponent`, ahora en su propio módulo `compartir.js`.
 
-**Resultado:** HU09 implementada; HU10 queda para antes del Demo Day.
+**Resultado:** HU09 y HU10 implementadas. El preview usa un solo `Audio` para toda la app, así nunca suenan dos a la vez.
