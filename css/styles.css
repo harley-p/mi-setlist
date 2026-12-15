@@ -274,3 +274,7 @@ body {
 .btn-peligro { color: var(--color-error); }
 .form-renombrar { margin-top: var(--espacio-md); }
 .form-renombrar .btn { padding: 8px 12px; }
+
+
+/* ---------- HU07 · Estadísticas ---------- */
+.resumen { margin: 6px 0 var(--espacio-sm); font-size: 0.85rem; color: var(--color-texto-suave); }

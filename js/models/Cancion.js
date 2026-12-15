@@ -26,3 +26,12 @@ export function formatearDuracion(ms) {
   const segundos = String(Math.floor((ms % 60000) / 1000)).padStart(2, "0");
   return `${minutos}:${segundos}`;
 }
+
+// HU07 · Duración total legible: 4980000 → "1 h 23 min" · 2820000 → "47 min"
+export function formatearDuracionTotal(ms) {
+  const totalMinutos = Math.round(ms / 60000);
+  if (ms > 0 && totalMinutos === 0) return "menos de 1 min";
+  const horas = Math.floor(totalMinutos / 60);
+  const minutos = totalMinutos % 60;
+  return horas > 0 ? `${horas} h ${minutos} min` : `${minutos} min`;
+}

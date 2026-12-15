@@ -133,6 +133,30 @@ export function eliminarPlaylist(id) {
 
 
 // ---------------------------------------------------------
+// HU07 · Estadísticas: funciones PURAS (reciben canciones, devuelven datos; no tocan nada)
+// ---------------------------------------------------------
+export function calcularEstadisticas(canciones) {
+  const duracionTotalMs = canciones.reduce((total, cancion) => total + cancion.duracionMs, 0);
+
+  // { "Soda Stereo": 3, "Cerati": 1 }
+  const conteo = canciones.reduce((acumulador, cancion) => {
+    acumulador[cancion.artista] = (acumulador[cancion.artista] ?? 0) + 1;
+    return acumulador;
+  }, {});
+
+  // el par [artista, veces] con más veces; en empate gana el que apareció primero
+  const [nombre, veces] = Object.entries(conteo)
+    .reduce((mejor, actual) => (actual[1] > mejor[1] ? actual : mejor), ["", 0]);
+
+  return {
+    cantidad: canciones.length,
+    duracionTotalMs,
+    artistaTop: veces > 1 ? { nombre, veces } : null   // solo si alguien se repite
+  };
+}
+
+
+// ---------------------------------------------------------
 // HU04 · Reemplazar el estado con lo que se cargó de localStorage
 // ---------------------------------------------------------
 export function restaurar({ playlists, playlistActivaId }) {

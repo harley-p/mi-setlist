@@ -5,8 +5,9 @@
 // =========================================================
 
 import {
-  state, playlistActiva, estaEnPlaylist
+  state, playlistActiva, estaEnPlaylist, calcularEstadisticas
 } from "./state.js";
+import { formatearDuracionTotal } from "./models/Cancion.js";
 
 const estadoBusqueda = document.querySelector("#estado-busqueda");
 const listaResultados = document.querySelector("#resultados");
@@ -137,6 +138,7 @@ function renderPlaylistActiva() {
 
   // HU06 · cabecera con acciones, o el formulario de renombrar
   seccionActiva.appendChild(state.renombrando ? crearFormRenombrar(activa) : crearCabeceraActiva(activa));
+  seccionActiva.appendChild(crearResumen(activa.canciones));   // HU07
 
   if (activa.canciones.length === 0) {
     const vacio = document.createElement("p");
@@ -201,6 +203,21 @@ function crearFormRenombrar(activa) {
     <button type="button" class="btn btn-secundario" data-accion="cancelar-renombrar">Cancelar</button>`;
   form.querySelector("input").value = activa.nombre;
   return form;
+}
+
+// HU07 · "5 canciones · 18 min · Artista más repetido: Soda Stereo (3)"
+function crearResumen(canciones) {
+  const { cantidad, duracionTotalMs, artistaTop } = calcularEstadisticas(canciones);
+  const partes = [
+    `${cantidad} ${cantidad === 1 ? "canción" : "canciones"}`,
+    formatearDuracionTotal(duracionTotalMs)
+  ];
+  if (artistaTop) partes.push(`Artista más repetido: ${artistaTop.nombre} (${artistaTop.veces})`);
+
+  const resumen = document.createElement("p");
+  resumen.className = "resumen";
+  resumen.textContent = partes.join(" · ");
+  return resumen;
 }
 
 
