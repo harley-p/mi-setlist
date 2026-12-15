@@ -45,8 +45,8 @@ export function cargar() {
 
     return { playlists, playlistActivaId, datosDanados: false };
   } catch (error) {
-    console.warn("Datos guardados dañados, se empieza de cero:", error);
-    return { ...vacio, datosDanados: true };
+    console.warn("Datos guardados dañados:", error);
+    return { ...vacio, datosDanados: true };       // app.js ofrece "Empezar de cero"
   }
 }
 
@@ -58,15 +58,25 @@ function esPlaylistValida(playlist) {
 
 // JSON convierte los Date en texto y las clases en objetos planos (sin métodos).
 // Al cargar se reconstruyen: new Date(...) y new Cancion(...).
+// Auditoría CR-01 y CR-04: se valida cada campo; lo que falta o viene raro toma un valor seguro.
 function rehidratarPlaylist(playlist) {
   return {
     ...playlist,
-    creadaEl: new Date(playlist.creadaEl),
+    creadaEl: fechaValida(playlist.creadaEl) ?? new Date(),
     canciones: playlist.canciones
       .filter(cancion => cancion?.id != null && typeof cancion?.titulo === "string")
       .map(cancion => new Cancion({
         ...cancion,
-        agregadaEl: cancion.agregadaEl ? new Date(cancion.agregadaEl) : null
+        artista: typeof cancion.artista === "string" ? cancion.artista : "Artista desconocido",
+        duracionMs: Number.isFinite(cancion.duracionMs) ? cancion.duracionMs : 0,
+        agregadaEl: fechaValida(cancion.agregadaEl)
       }))
   };
+}
+
+// "2026-12-15T10:00:00.000Z" → Date · undefined o texto inválido → null
+function fechaValida(valor) {
+  if (!valor) return null;
+  const fecha = new Date(valor);
+  return isNaN(fecha) ? null : fecha;
 }

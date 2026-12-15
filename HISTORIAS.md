@@ -53,7 +53,7 @@ Cada funcionalidad tiene una HU dueña. ✅
 
 - Creo "Road trip", agrego 2 canciones, recargo la página y siguen ahí, con la misma playlist activa.
 - La fecha en que agregué cada canción se sigue mostrando correctamente después de recargar.
-- Si los datos guardados están dañados, la app abre vacía, avisa y se puede seguir usando.
+- Si los datos guardados están dañados, la app no se rompe: muestra un aviso fijo con el botón **Empezar de cero** y se puede seguir usando.
 - La búsqueda no se guarda: al recargar vuelve al mensaje inicial.
 
 ---
@@ -63,7 +63,8 @@ Cada funcionalidad tiene una HU dueña. ✅
 ### HU05 · Quitar canciones de una playlist
 **Como** oyente, **quiero** quitar una canción de la playlist **para** corregir lo que agregué por error.
 
-- Cada canción de la playlist tiene un botón **Quitar**; al pulsarlo desaparece y el contador baja.
+- Cada canción de la playlist tiene un botón **✕ Quitar**; la app pide confirmación en una ventana propia (no la del navegador).
+- Al confirmar, la canción desaparece y el contador baja; al cancelar, no pasa nada.
 - En los resultados de búsqueda, esa canción vuelve a mostrar **+ Agregar**.
 - El cambio se mantiene al recargar.
 
@@ -72,13 +73,14 @@ Cada funcionalidad tiene una HU dueña. ✅
 
 - Puedo cambiar el nombre de la playlist activa; no se acepta un nombre vacío ni repetido.
 - Al eliminar, la app pide confirmación; si cancelo, no pasa nada.
-- Si elimino la playlist activa, se activa otra (o se muestra que no hay playlists).
+- Si elimino la playlist activa, queda activa la primera de la lista (o ninguna si no quedan).
+- Los cambios se mantienen al recargar.
 
 ### HU07 · Estadísticas de la playlist
 **Como** oyente, **quiero** ver un resumen de mi playlist **para** saber cuánto dura y qué escucho más.
 
 - La playlist activa muestra la cantidad de canciones y la duración total (ej. "12 canciones · 47 min").
-- Muestra el artista más repetido.
+- Muestra el artista más repetido (solo si alguno aparece más de una vez).
 - Las estadísticas se actualizan al agregar o quitar canciones.
 
 ### HU08 · Ordenar las canciones
@@ -86,6 +88,7 @@ Cada funcionalidad tiene una HU dueña. ✅
 
 - Un selector permite ordenar por fecha de agregado, título (A–Z), artista o duración.
 - La lista se reordena al instante y el orden elegido se mantiene al recargar.
+- Es un solo orden para todas las playlists.
 
 ---
 

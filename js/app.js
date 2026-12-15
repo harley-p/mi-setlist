@@ -10,12 +10,16 @@ import {
   restaurar
 } from "./state.js";
 import { buscarCanciones } from "./api.js";
-import { render, mostrarAviso } from "./ui.js";
+import { render, mostrarAviso, mostrarBannerDanado, ocultarBannerDanado } from "./ui.js";
 import { guardar, cargar } from "./storage.js";
 
 // Contrato: cada cambio de estado termina en guardar() → render(). Siempre ese orden.
 function actualizar() {
-  if (!guardar()) mostrarAviso("⚠️ No se pudo guardar en este navegador.", "error");
+  if (guardar()) {
+    ocultarBannerDanado();   // CR-02: lo guardado ya reemplazó a los datos dañados
+  } else {
+    mostrarAviso("⚠️ No se pudo guardar en este navegador.", "error");
+  }
   render();
 }
 
@@ -125,7 +129,13 @@ document.querySelector("#resultados").addEventListener("click", function (evento
 // HU04 · cargar lo guardado (a prueba de datos dañados) antes del primer render
 const guardado = cargar();
 restaurar(guardado);
-if (guardado.datosDanados) {
-  mostrarAviso("Tus datos guardados estaban dañados: se empezó de cero.", "error");
-}
+if (guardado.datosDanados) mostrarBannerDanado();   // CR-02: el usuario decide
+
+// CR-02 · "Empezar de cero": reemplaza los datos dañados por un estado limpio
+document.querySelector("#btn-empezar-de-cero").addEventListener("click", function () {
+  restaurar({ playlists: [], playlistActivaId: null });
+  actualizar();   // guardar() sobrescribe lo dañado y oculta el banner
+  mostrarAviso("Listo: empezaste de cero.", "exito");
+});
+
 render();

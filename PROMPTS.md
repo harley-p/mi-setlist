@@ -65,3 +65,19 @@ Herramienta: Claude (chat). Cada entrada dice para qué la usé, qué le pedí, 
 - Dañé el dato en DevTools → la app abre vacía y avisa.
 
 **Lo que aprendí:** `JSON.stringify` convierte las fechas en texto y las clases en objetos sin métodos. Por eso `storage.js` reconstruye con `new Date()` y `new Cancion()` al cargar; si no, `cancion.duracionTexto()` fallaría después de recargar.
+
+---
+
+## 2026-12-15 — Auditoría del Sprint 1
+
+**Rol de la IA:** correctora (auditar), sin escribir código hasta terminar los hallazgos.
+
+**Para qué:** encontrar problemas reales en el Sprint 1 antes de seguir construyendo.
+
+**Prompt:** le envié el Lab 19 y la consigna del "Entregable Semana 2", con el pedido: *"Ahora continúa con la siguiente entrega"*. La revisión siguió la lista del Lab 19: mutaciones del estado, `try/catch` en `storage.js`, `render()` olvidados, exports sin uso, ids sin `randomUUID` y fechas sin rehidratar. Para cada hallazgo debía dar archivo, línea y severidad.
+
+**Resultado:** 7 hallazgos (1 crítico, 3 mayores, 3 menores), con su tabla y el plan de pruebas en `SPRINTS.md`. El crítico se confirmó en el navegador: una canción sin fecha rompía el panel (`TypeError`).
+
+**Mi decisión (triage):** corregir el crítico y los 3 mayores ahora, porque eran cambios pequeños; descartar los menores, que son pulido.
+
+**Pendiente:** segunda pasada con GitHub Copilot (`@workspace`, modo Ask) sobre los archivos del Sprint 2 antes del Demo Day.

@@ -46,7 +46,13 @@ export async function buscarCanciones(termino) {
     throw new Error(`iTunes respondió con un error (${response.status}). Intenta de nuevo.`);
   }
 
-  const data = await response.json();
+  // Auditoría CR-03: si iTunes responde algo que no es JSON, mensaje claro (no el error técnico)
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("iTunes respondió algo inesperado. Intenta de nuevo en un momento.");
+  }
   // Sin coincidencias iTunes responde 200 con results: [] → eso es "vacío", no "error"
   return (data.results ?? [])
     .filter(item => item.trackId)          // solo canciones con id (sin id no se puede agregar)

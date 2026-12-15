@@ -4,18 +4,21 @@
 // El texto que viene de iTunes o del usuario se pone con textContent (nunca como HTML).
 // =========================================================
 
-import { state, playlistActiva, estaEnPlaylist } from "./state.js";
+import {
+  state, playlistActiva, estaEnPlaylist
+} from "./state.js";
 
 const estadoBusqueda = document.querySelector("#estado-busqueda");
 const listaResultados = document.querySelector("#resultados");
 const botonBuscar = document.querySelector("#btn-buscar");
 const aviso = document.querySelector("#aviso");
+const bannerDanado = document.querySelector("#banner-danado");
+const listaPlaylists = document.querySelector("#lista-playlists");
+const seccionActiva = document.querySelector("#playlist-activa");
 // Carátula de respaldo (un 🎵 dibujado en SVG) para canciones sin imagen
 const PORTADA_RESPALDO = "data:image/svg+xml," + encodeURIComponent(
   "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='#334155'/><text x='50' y='64' font-size='44' text-anchor='middle'>🎵</text></svg>"
 );
-const listaPlaylists = document.querySelector("#lista-playlists");
-const seccionActiva = document.querySelector("#playlist-activa");
 
 export function render() {
   renderBusqueda();
@@ -158,8 +161,8 @@ function renderPlaylistActiva() {
       </div>
       <span class="duracion"></span>`;
     llenarDatosCancion(item, cancion);
-    // agregadaEl es un Date (al cargar se rehidrata: si no, toLocaleDateString fallaría)
-    item.title = `Agregada el ${cancion.agregadaEl.toLocaleDateString("es-PE")}`;
+    // Auditoría CR-01: una canción guardada sin fecha (null) ya no rompe el render
+    if (cancion.agregadaEl) item.title = `Agregada el ${cancion.agregadaEl.toLocaleDateString("es-PE")}`;
     lista.appendChild(item);
   });
   seccionActiva.appendChild(lista);
@@ -177,4 +180,17 @@ export function mostrarAviso(texto, tipo = "info") {
   aviso.hidden = false;
   clearTimeout(temporizadorAviso);
   temporizadorAviso = setTimeout(() => { aviso.hidden = true; }, 3500);
+}
+
+
+// ---------------------------------------------------------
+// Auditoría CR-02 · Banner fijo de datos dañados con "Empezar de cero"
+// (no desaparece solo, como el aviso: el usuario tiene que decidir)
+// ---------------------------------------------------------
+export function mostrarBannerDanado() {
+  bannerDanado.hidden = false;
+}
+
+export function ocultarBannerDanado() {
+  bannerDanado.hidden = true;
 }

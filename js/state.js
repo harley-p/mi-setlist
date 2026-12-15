@@ -15,7 +15,7 @@ export const state = {
   },
   // Playlists: lo que el usuario construye. Esto SÍ se guarda (HU04)
   playlists: [],
-  playlistActivaId: null    // a esta playlist va lo que agregas (decisión de producto)
+  playlistActivaId: null,   // a esta playlist va lo que agregas (decisión de producto)
 };
 
 
@@ -57,7 +57,9 @@ export function crearPlaylist(nombre) {
 // "Road trip" y "road TRIP " se consideran el mismo nombre
 export function existePlaylist(nombre) {
   const buscado = nombre.trim().toLowerCase();
-  return state.playlists.some(playlist => playlist.nombre.toLowerCase() === buscado);
+  return state.playlists.some(playlist =>
+    playlist.nombre.toLowerCase() === buscado
+  );
 }
 
 export function activarPlaylist(id) {
