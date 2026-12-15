@@ -7,7 +7,8 @@ import {
   state, iniciarBusqueda, recibirResultados, registrarError,
   crearPlaylist, existePlaylist, activarPlaylist,
   agregarCancion, playlistActiva,
-  restaurar, quitarCancion
+  restaurar, quitarCancion,
+  empezarRenombrar, terminarRenombrar, renombrarPlaylist, eliminarPlaylist
 } from "./state.js";
 import { buscarCanciones } from "./api.js";
 import { render, mostrarAviso, mostrarBannerDanado, ocultarBannerDanado, pedirConfirmacion } from "./ui.js";
@@ -68,24 +69,28 @@ const formPlaylist = document.querySelector("#form-playlist");
 const campoNombre = document.querySelector("#nombre-playlist");
 const LARGO_MAXIMO_NOMBRE = 40;
 
+// HU06 · la misma validación sirve para crear y para renombrar (devuelve el error o "")
+function validarNombre(nombre, excluirId = null) {
+  if (nombre === "") return "Ponle un nombre a tu playlist.";
+  if (nombre.length > LARGO_MAXIMO_NOMBRE) return `El nombre puede tener hasta ${LARGO_MAXIMO_NOMBRE} caracteres.`;
+  if (existePlaylist(nombre, excluirId)) return `Ya tienes una playlist llamada “${nombre}”.`;
+  return "";
+}
+
 formPlaylist.addEventListener("submit", function (evento) {
   evento.preventDefault();
   const nombre = campoNombre.value.trim();
-
-  if (nombre === "") {
-    mostrarAviso("Ponle un nombre a tu playlist.", "error");
-  } else if (nombre.length > LARGO_MAXIMO_NOMBRE) {
-    mostrarAviso(`El nombre puede tener hasta ${LARGO_MAXIMO_NOMBRE} caracteres.`, "error");
-  } else if (existePlaylist(nombre)) {
-    mostrarAviso(`Ya tienes una playlist llamada “${nombre}”.`, "error");
-  } else {
-    crearPlaylist(nombre);
-    formPlaylist.reset();
-    actualizar();
-    mostrarAviso(`Playlist “${nombre}” creada. Lo que agregues irá aquí.`, "exito");
+  const error = validarNombre(nombre);
+  if (error) {
+    mostrarAviso(error, "error");
+    campoNombre.focus();
     return;
   }
-  campoNombre.focus();
+  crearPlaylist(nombre);
+  terminarRenombrar();
+  formPlaylist.reset();
+  actualizar();
+  mostrarAviso(`Playlist “${nombre}” creada. Lo que agregues irá aquí.`, "exito");
 });
 
 // Delegación: un solo listener para todas las playlists de la lista
@@ -93,6 +98,7 @@ document.querySelector("#lista-playlists").addEventListener("click", function (e
   const boton = evento.target.closest(".playlist-boton");
   if (!boton) return;
   activarPlaylist(boton.dataset.id);
+  terminarRenombrar();
   actualizar();
 });
 
@@ -144,6 +150,45 @@ seccionActiva.addEventListener("click", function (evento) {
       mostrarAviso(`Se quitó “${cancion.titulo}”.`, "exito");
     }, "Quitar");
   }
+
+  // HU06 · renombrar (muestra el formulario) y eliminar (con confirmación)
+  if (accion === "renombrar") {
+    empezarRenombrar();
+    actualizar();
+    document.querySelector("#nuevo-nombre")?.select();
+  }
+
+  if (accion === "cancelar-renombrar") {
+    terminarRenombrar();
+    actualizar();
+  }
+
+  if (accion === "eliminar-playlist") {
+    const cantidad = activa.canciones.length;
+    const detalle = cantidad > 0 ? ` y sus ${cantidad} ${cantidad === 1 ? "canción" : "canciones"}` : "";
+    pedirConfirmacion(`¿Eliminar la playlist “${activa.nombre}”${detalle}? No se puede deshacer.`, function () {
+      eliminarPlaylist(activa.id);
+      terminarRenombrar();
+      actualizar();
+      mostrarAviso(`Playlist “${activa.nombre}” eliminada.`, "exito");
+    }, "Eliminar");
+  }
+});
+
+seccionActiva.addEventListener("submit", function (evento) {
+  if (evento.target.id !== "form-renombrar") return;
+  evento.preventDefault();
+  const activa = playlistActiva();
+  const nombre = evento.target.querySelector("#nuevo-nombre").value.trim();
+  const error = validarNombre(nombre, activa.id);   // su propio nombre no cuenta como repetido
+  if (error) {
+    mostrarAviso(error, "error");
+    return;
+  }
+  renombrarPlaylist(activa.id, nombre);
+  terminarRenombrar();
+  actualizar();
+  mostrarAviso(`Ahora se llama “${nombre}”.`, "exito");
 });
 
 

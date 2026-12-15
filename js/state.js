@@ -16,6 +16,7 @@ export const state = {
   // Playlists: lo que el usuario construye. Esto SÍ se guarda (HU04)
   playlists: [],
   playlistActivaId: null,   // a esta playlist va lo que agregas (decisión de producto)
+  renombrando: false,       // HU06 · ¿se muestra el formulario de renombrar? (no se guarda)
 };
 
 
@@ -55,10 +56,10 @@ export function crearPlaylist(nombre) {
 }
 
 // "Road trip" y "road TRIP " se consideran el mismo nombre
-export function existePlaylist(nombre) {
+export function existePlaylist(nombre, excluirId = null) {
   const buscado = nombre.trim().toLowerCase();
   return state.playlists.some(playlist =>
-    playlist.nombre.toLowerCase() === buscado
+    playlist.nombre.toLowerCase() === buscado && playlist.id !== excluirId
   );
 }
 
@@ -104,6 +105,30 @@ export function quitarCancion(cancionId) {
       ? { ...playlist, canciones: playlist.canciones.filter(cancion => cancion.id !== cancionId) }
       : playlist
   );
+}
+
+
+// ---------------------------------------------------------
+// HU06 · Renombrar y eliminar playlists
+// ---------------------------------------------------------
+export function empezarRenombrar() {
+  state.renombrando = true;
+}
+
+export function terminarRenombrar() {
+  state.renombrando = false;
+}
+
+export function renombrarPlaylist(id, nombre) {
+  state.playlists = state.playlists.map(playlist =>
+    playlist.id === id ? { ...playlist, nombre } : playlist
+  );
+}
+
+export function eliminarPlaylist(id) {
+  state.playlists = state.playlists.filter(playlist => playlist.id !== id);
+  // decisión: si borras la activa, queda activa la primera de la lista (o ninguna si no quedan)
+  if (state.playlistActivaId === id) state.playlistActivaId = state.playlists[0]?.id ?? null;
 }
 
 

@@ -257,3 +257,20 @@ body {
 /* los textos con nowrap no deben ensanchar la fila: el título se recorta con "…" */
 .resultados > li, .canciones-playlist > li { min-width: 0; }
 .cancion-mini { gap: 8px; }
+
+
+/* ---------- HU06 · Cabecera de la playlist activa ---------- */
+.cabecera-activa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px var(--espacio-sm);
+  margin-top: var(--espacio-md);
+}
+.cabecera-activa h3 { margin: 0; font-size: 1rem; color: var(--color-acento); overflow-wrap: anywhere; }
+.acciones { display: flex; gap: var(--espacio-md); }
+.acciones .btn-enlace { font-size: 0.85rem; font-weight: 500; }
+.btn-peligro { color: var(--color-error); }
+.form-renombrar { margin-top: var(--espacio-md); }
+.form-renombrar .btn { padding: 8px 12px; }

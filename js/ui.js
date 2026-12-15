@@ -135,9 +135,8 @@ function renderPlaylistActiva() {
   seccionActiva.innerHTML = "";
   if (!activa) return;
 
-  const titulo = document.createElement("h3");
-  titulo.textContent = `▶ ${activa.nombre}`;
-  seccionActiva.appendChild(titulo);
+  // HU06 · cabecera con acciones, o el formulario de renombrar
+  seccionActiva.appendChild(state.renombrando ? crearFormRenombrar(activa) : crearCabeceraActiva(activa));
 
   if (activa.canciones.length === 0) {
     const vacio = document.createElement("p");
@@ -176,6 +175,32 @@ function renderPlaylistActiva() {
     lista.appendChild(item);
   });
   seccionActiva.appendChild(lista);
+}
+
+function crearCabeceraActiva(activa) {
+  const cabecera = document.createElement("div");
+  cabecera.className = "cabecera-activa";
+  cabecera.innerHTML = `
+    <h3></h3>
+    <div class="acciones">
+      <button type="button" class="btn btn-enlace" data-accion="renombrar">Renombrar</button>
+      <button type="button" class="btn btn-enlace btn-peligro" data-accion="eliminar-playlist">Eliminar</button>
+    </div>`;
+  cabecera.querySelector("h3").textContent = `▶ ${activa.nombre}`;
+  return cabecera;
+}
+
+function crearFormRenombrar(activa) {
+  const form = document.createElement("form");
+  form.id = "form-renombrar";
+  form.className = "form-linea form-renombrar";
+  form.innerHTML = `
+    <label for="nuevo-nombre" class="sr-only">Nuevo nombre de la playlist</label>
+    <input id="nuevo-nombre" type="text" autocomplete="off">
+    <button type="submit" class="btn btn-primario">Guardar</button>
+    <button type="button" class="btn btn-secundario" data-accion="cancelar-renombrar">Cancelar</button>`;
+  form.querySelector("input").value = activa.nombre;
+  return form;
 }
 
 
