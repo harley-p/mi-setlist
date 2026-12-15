@@ -4,7 +4,7 @@
 // Todo va en try/catch: los datos guardados pueden estar dañados (contrato).
 // =========================================================
 
-import { state } from "./state.js";
+import { state, ORDENES } from "./state.js";
 import { Cancion } from "./models/Cancion.js";
 
 const CLAVE = "mi-setlist";
@@ -12,7 +12,7 @@ const CLAVE = "mi-setlist";
 // Solo se guardan las playlists: la búsqueda es temporal
 export function guardar() {
   try {
-    const datos = { playlists: state.playlists, playlistActivaId: state.playlistActivaId };
+    const datos = { playlists: state.playlists, playlistActivaId: state.playlistActivaId, orden: state.orden };
     localStorage.setItem(CLAVE, JSON.stringify(datos));
     return true;
   } catch (error) {
@@ -23,7 +23,7 @@ export function guardar() {
 
 // Devuelve { playlists, playlistActivaId, datosDanados }. Nunca lanza errores.
 export function cargar() {
-  const vacio = { playlists: [], playlistActivaId: null, datosDanados: false };
+  const vacio = { playlists: [], playlistActivaId: null, orden: "agregado", datosDanados: false };
 
   let texto;
   try {
@@ -42,8 +42,9 @@ export function cargar() {
     const playlistActivaId = playlists.some(playlist => playlist.id === datos.playlistActivaId)
       ? datos.playlistActivaId
       : playlists[0]?.id ?? null;
+    const orden = ORDENES.includes(datos.orden) ? datos.orden : "agregado";
 
-    return { playlists, playlistActivaId, datosDanados: false };
+    return { playlists, playlistActivaId, orden, datosDanados: false };
   } catch (error) {
     console.warn("Datos guardados dañados:", error);
     return { ...vacio, datosDanados: true };       // app.js ofrece "Empezar de cero"

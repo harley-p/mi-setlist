@@ -278,3 +278,16 @@ body {
 
 /* ---------- HU07 · Estadísticas ---------- */
 .resumen { margin: 6px 0 var(--espacio-sm); font-size: 0.85rem; color: var(--color-texto-suave); }
+
+
+/* ---------- HU08 · Orden ---------- */
+.controles-orden { display: flex; align-items: center; gap: var(--espacio-sm); margin-bottom: var(--espacio-sm); font-size: 0.85rem; color: var(--color-texto-suave); }
+.controles-orden select {
+  flex: 1;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--color-borde);
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font: inherit;
+}

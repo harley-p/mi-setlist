@@ -5,7 +5,7 @@
 // =========================================================
 
 import {
-  state, playlistActiva, estaEnPlaylist, calcularEstadisticas
+  state, playlistActiva, estaEnPlaylist, calcularEstadisticas, cancionesOrdenadas
 } from "./state.js";
 import { formatearDuracionTotal } from "./models/Cancion.js";
 
@@ -147,11 +147,12 @@ function renderPlaylistActiva() {
     seccionActiva.appendChild(vacio);
     return;
   }
+  if (activa.canciones.length > 1) seccionActiva.appendChild(crearSelectorOrden());   // HU08
 
-  // HU03 · las canciones de la playlist activa, en el orden en que se agregaron
+  // HU03 · las canciones de la playlist activa
   const lista = document.createElement("ol");
   lista.className = "canciones-playlist";
-  activa.canciones.forEach(cancion => {
+  cancionesOrdenadas(activa.canciones).forEach(cancion => {
     const item = document.createElement("li");
     item.className = "cancion cancion-mini";
     item.innerHTML = `
@@ -218,6 +219,22 @@ function crearResumen(canciones) {
   resumen.className = "resumen";
   resumen.textContent = partes.join(" · ");
   return resumen;
+}
+
+// HU08 · el selector se dibuja con el valor del estado (así sobrevive a cada render)
+function crearSelectorOrden() {
+  const contenedor = document.createElement("div");
+  contenedor.className = "controles-orden";
+  contenedor.innerHTML = `
+    <label for="orden">Ordenar por</label>
+    <select id="orden">
+      <option value="agregado">Orden en que las agregué</option>
+      <option value="titulo">Título (A–Z)</option>
+      <option value="artista">Artista (A–Z)</option>
+      <option value="duracion">Duración (más cortas primero)</option>
+    </select>`;
+  contenedor.querySelector("select").value = state.orden;
+  return contenedor;
 }
 
 

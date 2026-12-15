@@ -66,5 +66,6 @@ Las 8 HUs con sus criterios de aceptación están en [HISTORIAS.md](HISTORIAS.md
 - **CRUD inmutable:** agregar crea arrays nuevos con spread y `.map`; los ids de playlist usan `crypto.randomUUID()`.
 - **Persistencia robusta:** `storage.js` envuelve `JSON.parse` en `try/catch`, valida cada campo y reconstruye `Date` y `Cancion` al cargar. Si los datos están dañados, la app muestra **Empezar de cero** en vez de quedarse en blanco (auditoría CR-01/CR-02).
 - **Modal propio y reutilizable:** `pedirConfirmacion(mensaje, accion)` guarda qué hacer en una función; el mismo modal sirve para quitar canciones y eliminar playlists.
+- **Estadísticas y orden sin mutar:** funciones puras con `reduce` y `[...canciones].sort(...)`; el orden se guarda.
 
 La auditoría y el plan de pruebas están en [SPRINTS.md](SPRINTS.md#code-review--auditoría-del-sprint-1-clase-19).

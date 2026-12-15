@@ -5,6 +5,9 @@
 
 import { Cancion } from "./models/Cancion.js";
 
+// HU08 · Órdenes posibles (storage.js los usa para validar lo guardado)
+export const ORDENES = ["agregado", "titulo", "artista", "duracion"];
+
 export const state = {
   // Búsqueda: es temporal, NO se guarda en localStorage
   busqueda: {
@@ -17,6 +20,7 @@ export const state = {
   playlists: [],
   playlistActivaId: null,   // a esta playlist va lo que agregas (decisión de producto)
   renombrando: false,       // HU06 · ¿se muestra el formulario de renombrar? (no se guarda)
+  orden: "agregado",        // HU08 · un solo orden para todas las playlists (decisión) · se guarda
 };
 
 
@@ -157,9 +161,38 @@ export function calcularEstadisticas(canciones) {
 
 
 // ---------------------------------------------------------
+// HU08 · Ordenar sin mutar: .sort() cambia el array original, por eso se copia con [...]
+// ---------------------------------------------------------
+const comparadores = {
+  agregado: (a, b) => tiempo(a.agregadaEl) - tiempo(b.agregadaEl),
+  titulo: (a, b) => compararTexto(a.titulo, b.titulo),
+  artista: (a, b) => compararTexto(a.artista, b.artista) || compararTexto(a.titulo, b.titulo),
+  duracion: (a, b) => a.duracionMs - b.duracionMs
+};
+
+// localeCompare respeta tildes y no distingue mayúsculas ("Ángel" junto a "angel")
+function compararTexto(a, b) {
+  return a.localeCompare(b, "es", { sensitivity: "base" });
+}
+
+function tiempo(fecha) {
+  return fecha instanceof Date && !isNaN(fecha) ? fecha.getTime() : 0;
+}
+
+export function cancionesOrdenadas(canciones, orden = state.orden) {
+  return [...canciones].sort(comparadores[orden] ?? comparadores.agregado);
+}
+
+export function cambiarOrden(orden) {
+  if (ORDENES.includes(orden)) state.orden = orden;
+}
+
+
+// ---------------------------------------------------------
 // HU04 · Reemplazar el estado con lo que se cargó de localStorage
 // ---------------------------------------------------------
-export function restaurar({ playlists, playlistActivaId }) {
+export function restaurar({ playlists, playlistActivaId, orden }) {
   state.playlists = playlists;
   state.playlistActivaId = playlistActivaId;
+  if (orden) cambiarOrden(orden);
 }

@@ -81,3 +81,26 @@ Herramienta: Claude (chat). Cada entrada dice para qué la usé, qué le pedí, 
 **Mi decisión (triage):** corregir el crítico y los 3 mayores ahora, porque eran cambios pequeños; descartar los menores, que son pulido.
 
 **Pendiente:** segunda pasada con GitHub Copilot (`@workspace`, modo Ask) sobre los archivos del Sprint 2 antes del Demo Day.
+
+---
+
+## 2026-12-15 — Sprint 2: HU05 a HU08
+
+**Rol de la IA:** copiloto (construir), en modo interactivo.
+
+**Para qué:** cerrar el MVP con un commit por HU.
+
+**Preguntas de la IA y mis decisiones:**
+
+| Pregunta | Mi decisión | Por qué |
+|---|---|---|
+| ¿El orden elegido es uno para todas las playlists o cada una recuerda el suyo? | Uno para todas | Más simple de usar y de guardar; una sola clave `orden` |
+| Si elimino la playlist activa, ¿cuál queda activa? | La primera de la lista | Siempre hay una activa mientras existan playlists, así "+ Agregar" sigue funcionando |
+
+**Propuestas de la IA que acepté:**
+- Quitar una canción y eliminar una playlist piden confirmación en un **modal propio** (patrón `pedirConfirmacion` de C16), no con `confirm()`. Agregar y renombrar no la piden, porque no son irreversibles.
+- Una sola función `validarNombre()` para crear y renombrar. Al renombrar, el propio nombre no cuenta como repetido.
+- Las estadísticas son funciones **puras** con `reduce`. "Artista más repetido" solo aparece si alguien se repite.
+- Para ordenar se copia con `[...canciones].sort()`, para no mutar el estado, y se usa `localeCompare("es")` para respetar las tildes.
+
+**Resultado:** HU05–HU08 funcionan y la consola queda sin errores.

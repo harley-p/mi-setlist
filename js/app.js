@@ -8,7 +8,8 @@ import {
   crearPlaylist, existePlaylist, activarPlaylist,
   agregarCancion, playlistActiva,
   restaurar, quitarCancion,
-  empezarRenombrar, terminarRenombrar, renombrarPlaylist, eliminarPlaylist
+  empezarRenombrar, terminarRenombrar, renombrarPlaylist, eliminarPlaylist,
+  cambiarOrden
 } from "./state.js";
 import { buscarCanciones } from "./api.js";
 import { render, mostrarAviso, mostrarBannerDanado, ocultarBannerDanado, pedirConfirmacion } from "./ui.js";
@@ -189,6 +190,14 @@ seccionActiva.addEventListener("submit", function (evento) {
   terminarRenombrar();
   actualizar();
   mostrarAviso(`Ahora se llama “${nombre}”.`, "exito");
+});
+
+// HU08 · el <select> se crea en cada render: se escucha con delegación ("change" también sube)
+seccionActiva.addEventListener("change", function (evento) {
+  if (evento.target.id !== "orden") return;
+  cambiarOrden(evento.target.value);
+  actualizar();
+  document.querySelector("#orden")?.focus();   // el foco vuelve al selector nuevo
 });
 
 
