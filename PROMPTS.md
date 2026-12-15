@@ -104,3 +104,19 @@ Herramienta: Claude (chat). Cada entrada dice para qué la usé, qué le pedí, 
 - Para ordenar se copia con `[...canciones].sort()`, para no mutar el estado, y se usa `localeCompare("es")` para respetar las tildes.
 
 **Resultado:** HU05–HU08 funcionan y la consola queda sin errores.
+
+---
+
+## 2026-12-15 — Mis 2 HUs propias
+
+**Rol de la IA:** guía (proponer ideas) y luego copiloto.
+
+**Para qué:** elegir qué feature lleva mi firma.
+
+**Prompt (Lab 19, Parte 4):** "Mi app busca canciones en iTunes y arma playlists persistidas con estadísticas y orden. Propón features pequeñas de producción, sin backend ni librerías."
+
+**Ideas:** escuchar el preview, compartir por WhatsApp, filtrar por género, favoritas y deshacer.
+
+**Mi decisión:** implementar **las dos** primeras ya: **HU09 Compartir por WhatsApp** y **HU10 Escuchar el preview**. Son las que yo usaría. Compartir conecta con mi Gestor de Plantillas del Módulo 4: misma técnica `wa.me` + `encodeURIComponent`, ahora en su propio módulo `compartir.js`.
+
+**Resultado:** HU09 implementada; HU10 queda para antes del Demo Day.

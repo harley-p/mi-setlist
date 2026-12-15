@@ -107,8 +107,25 @@ Cada funcionalidad tiene una HU dueña. ✅
 ```
 La búsqueda va a la izquierda porque es la acción principal; las playlists quedan a la derecha (abajo en el celular).
 
-## Semillas para mis HUs propias (Clase 19)
 
-1. **Escuchar el preview:** botón ▶ para oír los 30 segundos que da iTunes (`previewUrl`) antes de agregar.
-2. **Compartir por WhatsApp:** exportar la playlist como texto ("1. Canción – Artista") y abrir `wa.me`, reutilizando la idea de mi Gestor de Plantillas.
-3. **Filtrar por género:** ver solo las canciones de un género dentro de la playlist (`primaryGenreName`).
+---
+
+## Historias propias
+
+Ideas que consideré (Clase 19): escuchar el preview, compartir por WhatsApp, filtrar por género, marcar favoritas y deshacer el último cambio. **Elegí las dos primeras**: son las que yo usaría (escuchar antes de agregar y mandarle la playlist a un amigo).
+
+### HU09 · Compartir mi playlist por WhatsApp ✅ implementada
+**Como** oyente, **quiero** enviar mi playlist por WhatsApp **para** compartirla con mis amigos sin copiarla a mano.
+
+- La playlist activa tiene un botón **📲 Compartir** (solo si tiene canciones).
+- Al pulsarlo se abre WhatsApp con el mensaje ya escrito, listo para elegir a quién enviarlo.
+- El mensaje trae el nombre de la playlist, la cantidad de canciones, la duración total y la lista "1. Canción – Artista".
+- Las canciones van en el mismo orden que estoy viendo en pantalla.
+
+### HU10 · Escuchar el preview antes de agregar ⏳ se implementa antes del Demo Day
+**Como** oyente, **quiero** escuchar un fragmento de la canción **para** asegurarme de que es la que busco antes de agregarla.
+
+- Cada resultado (y cada canción de la playlist) que tenga fragmento muestra un botón **▶**.
+- Al pulsarlo suena el fragmento de 30 segundos y el botón cambia a **❚❚**; al pulsarlo de nuevo se pausa.
+- Si pongo a sonar otra canción, la anterior se detiene: nunca suenan dos a la vez.
+- Al terminar el fragmento, el botón vuelve a **▶**.

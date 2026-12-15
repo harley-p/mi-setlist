@@ -9,11 +9,12 @@ import {
   agregarCancion, playlistActiva,
   restaurar, quitarCancion,
   empezarRenombrar, terminarRenombrar, renombrarPlaylist, eliminarPlaylist,
-  cambiarOrden
+  cambiarOrden, cancionesOrdenadas, calcularEstadisticas
 } from "./state.js";
 import { buscarCanciones } from "./api.js";
 import { render, mostrarAviso, mostrarBannerDanado, ocultarBannerDanado, pedirConfirmacion } from "./ui.js";
 import { guardar, cargar } from "./storage.js";
+import { textoParaCompartir, enlaceWhatsApp } from "./compartir.js";
 
 // Contrato: cada cambio de estado termina en guardar() → render(). Siempre ese orden.
 function actualizar() {
@@ -173,6 +174,14 @@ seccionActiva.addEventListener("click", function (evento) {
       actualizar();
       mostrarAviso(`Playlist “${activa.nombre}” eliminada.`, "exito");
     }, "Eliminar");
+  }
+
+  // HU09 · compartir por WhatsApp, en el orden que estás viendo
+  if (accion === "compartir") {
+    const canciones = cancionesOrdenadas(activa.canciones);
+    const texto = textoParaCompartir(activa, canciones, calcularEstadisticas(canciones));
+    window.open(enlaceWhatsApp(texto), "_blank", "noopener");   // "noopener": esa pestaña no controla esta
+    mostrarAviso("Abriendo WhatsApp: elige a quién enviársela.", "exito");
   }
 });
 

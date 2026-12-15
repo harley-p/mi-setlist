@@ -34,6 +34,7 @@ mi-setlist/
 │   ├── api.js            ← fetch a iTunes + adaptador
 │   ├── storage.js        ← localStorage con try/catch
 │   ├── ui.js             ← render(), avisos, modal de confirmación
+│   ├── compartir.js      ← HU09: texto y enlace de WhatsApp (funciones puras)
 │   └── models/Cancion.js ← class Cancion
 ├── HISTORIAS.md          ← mis 8 historias de usuario
 ├── SPRINTS.md            ← plan de 2 sprints

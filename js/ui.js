@@ -190,6 +190,17 @@ function crearCabeceraActiva(activa) {
       <button type="button" class="btn btn-enlace btn-peligro" data-accion="eliminar-playlist">Eliminar</button>
     </div>`;
   cabecera.querySelector("h3").textContent = `▶ ${activa.nombre}`;
+
+  // HU09 · compartir solo tiene sentido si hay canciones
+  if (activa.canciones.length > 0) {
+    const compartir = document.createElement("button");
+    compartir.type = "button";
+    compartir.className = "btn btn-enlace";
+    compartir.dataset.accion = "compartir";
+    compartir.textContent = "📲 Compartir";
+    compartir.setAttribute("aria-label", `Compartir ${activa.nombre} por WhatsApp`);
+    cabecera.querySelector(".acciones").prepend(compartir);
+  }
   return cabecera;
 }
 
