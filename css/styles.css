@@ -152,3 +152,37 @@ body {
 }
 .aviso-error { background: var(--color-error); color: #450a0a; }
 .aviso-exito { background: var(--color-acento); color: #052e16; }
+
+
+/* ---------- HU02 · Playlists ---------- */
+.btn-secundario { background: var(--color-panel-suave); color: var(--color-texto); border: 1px solid var(--color-borde); }
+.btn-secundario:hover { background: var(--color-borde); }
+
+.lista-playlists { list-style: none; margin: var(--espacio-md) 0; padding: 0; display: grid; gap: 6px; }
+.playlist-boton {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espacio-sm);
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--color-borde);
+  background: transparent;
+  color: var(--color-texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.playlist-boton:hover { background: var(--color-panel-suave); }
+.playlist-boton.activa { border-color: var(--color-acento); background: rgba(34, 197, 94, 0.12); }
+.playlist-boton .nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.playlist-boton .contador { font-size: 0.8rem; color: var(--color-texto-suave); flex-shrink: 0; }
+
+.playlist-activa h3 { margin: var(--espacio-md) 0 var(--espacio-sm); font-size: 1rem; color: var(--color-acento); }
+.vacio { color: var(--color-texto-suave); font-size: 0.9rem; }
+
+/* Desktop: búsqueda a la izquierda, playlists a la derecha */
+@media (min-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 360px; max-width: 1120px; }
+}

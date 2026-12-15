@@ -4,7 +4,8 @@
 // =========================================================
 
 import {
-  state, iniciarBusqueda, recibirResultados, registrarError
+  state, iniciarBusqueda, recibirResultados, registrarError,
+  crearPlaylist, existePlaylist, activarPlaylist
 } from "./state.js";
 import { buscarCanciones } from "./api.js";
 import { render, mostrarAviso } from "./ui.js";
@@ -50,6 +51,42 @@ formBusqueda.addEventListener("submit", function (evento) {
 // Delegación: el botón "Reintentar" se crea en cada render del estado de error
 document.querySelector("#estado-busqueda").addEventListener("click", function (evento) {
   if (evento.target.closest("[data-accion='reintentar']")) buscar(state.busqueda.termino);
+});
+
+
+// ---------------------------------------------------------
+// HU02 · Crear playlists y elegir la activa
+// ---------------------------------------------------------
+const formPlaylist = document.querySelector("#form-playlist");
+const campoNombre = document.querySelector("#nombre-playlist");
+const LARGO_MAXIMO_NOMBRE = 40;
+
+formPlaylist.addEventListener("submit", function (evento) {
+  evento.preventDefault();
+  const nombre = campoNombre.value.trim();
+
+  if (nombre === "") {
+    mostrarAviso("Ponle un nombre a tu playlist.", "error");
+  } else if (nombre.length > LARGO_MAXIMO_NOMBRE) {
+    mostrarAviso(`El nombre puede tener hasta ${LARGO_MAXIMO_NOMBRE} caracteres.`, "error");
+  } else if (existePlaylist(nombre)) {
+    mostrarAviso(`Ya tienes una playlist llamada “${nombre}”.`, "error");
+  } else {
+    crearPlaylist(nombre);
+    formPlaylist.reset();
+    actualizar();
+    mostrarAviso(`Playlist “${nombre}” creada. Lo que agregues irá aquí.`, "exito");
+    return;
+  }
+  campoNombre.focus();
+});
+
+// Delegación: un solo listener para todas las playlists de la lista
+document.querySelector("#lista-playlists").addEventListener("click", function (evento) {
+  const boton = evento.target.closest(".playlist-boton");
+  if (!boton) return;
+  activarPlaylist(boton.dataset.id);
+  actualizar();
 });
 
 

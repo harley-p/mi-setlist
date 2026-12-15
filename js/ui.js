@@ -4,7 +4,7 @@
 // El texto que viene de iTunes o del usuario se pone con textContent (nunca como HTML).
 // =========================================================
 
-import { state } from "./state.js";
+import { state, playlistActiva } from "./state.js";
 
 const estadoBusqueda = document.querySelector("#estado-busqueda");
 const listaResultados = document.querySelector("#resultados");
@@ -14,9 +14,13 @@ const aviso = document.querySelector("#aviso");
 const PORTADA_RESPALDO = "data:image/svg+xml," + encodeURIComponent(
   "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='#334155'/><text x='50' y='64' font-size='44' text-anchor='middle'>🎵</text></svg>"
 );
+const listaPlaylists = document.querySelector("#lista-playlists");
+const seccionActiva = document.querySelector("#playlist-activa");
 
 export function render() {
   renderBusqueda();
+  renderPlaylists();
+  renderPlaylistActiva();
 }
 
 
@@ -78,6 +82,52 @@ function llenarDatosCancion(item, cancion) {
     ? `${cancion.artista} · ${cancion.album}`
     : cancion.artista;
   item.querySelector(".duracion").textContent = cancion.duracionTexto();
+}
+
+
+// ---------------------------------------------------------
+// HU02 · Lista de playlists y playlist activa
+// ---------------------------------------------------------
+function renderPlaylists() {
+  listaPlaylists.innerHTML = "";
+
+  if (state.playlists.length === 0) {
+    listaPlaylists.innerHTML = `<li class="vacio">Aún no tienes playlists. Crea la primera arriba.</li>`;
+    return;
+  }
+
+  state.playlists.forEach(playlist => {
+    const esActiva = playlist.id === state.playlistActivaId;
+    const item = document.createElement("li");
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = `playlist-boton ${esActiva ? "activa" : ""}`;
+    boton.dataset.id = playlist.id;
+    boton.setAttribute("aria-pressed", esActiva);   // A11y: el lector anuncia cuál está elegida
+    boton.innerHTML = `<span class="nombre"></span><span class="contador"></span>`;
+    boton.querySelector(".nombre").textContent = playlist.nombre;
+    boton.querySelector(".contador").textContent = `${playlist.canciones.length} 🎵`;
+    item.appendChild(boton);
+    listaPlaylists.appendChild(item);
+  });
+}
+
+function renderPlaylistActiva() {
+  const activa = playlistActiva();
+  seccionActiva.innerHTML = "";
+  if (!activa) return;
+
+  const titulo = document.createElement("h3");
+  titulo.textContent = `▶ ${activa.nombre}`;
+  seccionActiva.appendChild(titulo);
+
+  if (activa.canciones.length === 0) {
+    const vacio = document.createElement("p");
+    vacio.className = "vacio";
+    vacio.textContent = "Esta playlist está vacía. Busca una canción y pulsa “+ Agregar”.";
+    seccionActiva.appendChild(vacio);
+    return;
+  }
 }
 
 

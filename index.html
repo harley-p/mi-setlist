@@ -26,6 +26,18 @@
       <div id="estado-busqueda" class="estado" role="status" aria-live="polite"></div>
       <ul id="resultados" class="resultados"></ul>
     </section>
+
+    <!-- HU02 · Playlists -->
+    <aside class="panel" aria-labelledby="titulo-playlists">
+      <h2 id="titulo-playlists">Mis playlists</h2>
+      <form id="form-playlist" class="form-linea">
+        <label for="nombre-playlist" class="sr-only">Nombre de la nueva playlist</label>
+        <input id="nombre-playlist" type="text" placeholder="Nueva playlist (ej. Road trip)" autocomplete="off">
+        <button type="submit" class="btn btn-secundario">Crear</button>
+      </form>
+      <ul id="lista-playlists" class="lista-playlists"></ul>
+      <section id="playlist-activa" class="playlist-activa" aria-live="polite"></section>
+    </aside>
   </main>
 
   <!-- Avisos breves: validaciones y confirmaciones -->
