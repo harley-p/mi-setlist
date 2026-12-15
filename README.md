@@ -1,1 +1,50 @@
-# mi-setlist
+# 🎵 Mi Setlist
+
+Busca canciones en el catálogo real de iTunes y organízalas en playlists que siguen ahí al recargar la página.
+
+Proyecto integrador del Módulo 5 de Code 201 (EnterTechSchool), construido con la IA como copiloto.
+
+🔗 **Sitio publicado:** [harley-p.github.io/mi-setlist](https://harley-p.github.io/mi-setlist/)
+
+## Stack
+
+- HTML semántico + CSS con variables (Grid y Flexbox, mobile-first)
+- JavaScript con **módulos ESM** (`import` / `export`), sin frameworks
+- [iTunes Search API](https://performance-partners.apple.com/search-api) con `fetch` + `async/await`
+- `localStorage` + `JSON` para guardar las playlists
+- GitHub Pages
+
+## Cómo correrlo en tu computadora
+
+Los módulos ESM **no funcionan** abriendo `index.html` con doble clic (`file://`). Usa un servidor local:
+
+1. Abre la carpeta en VS Code.
+2. Pulsa **Go Live** (extensión Live Server), o en la terminal: `python -m http.server 5500`.
+3. Abre `http://127.0.0.1:5500`.
+
+## Estructura
+
+```
+mi-setlist/
+├── index.html
+├── css/styles.css
+├── js/
+│   ├── app.js            ← arranque y eventos (evento → estado → guardar() → render())
+│   ├── state.js          ← estado central y funciones que lo cambian
+│   ├── api.js            ← fetch a iTunes + adaptador
+│   ├── storage.js        ← localStorage con try/catch
+│   ├── ui.js             ← render() y avisos
+│   └── models/Cancion.js ← class Cancion
+├── HISTORIAS.md          ← mis 8 historias de usuario
+├── SPRINTS.md            ← plan de 2 sprints
+└── PROMPTS.md            ← registro del trabajo con la IA
+```
+
+## Historias de usuario
+
+Las 8 HUs con sus criterios de aceptación están en [HISTORIAS.md](HISTORIAS.md) y el plan en [SPRINTS.md](SPRINTS.md).
+
+| Sprint | HUs |
+|---|---|
+| 1 | HU01 Buscar con estados · HU02 Crear playlists · HU03 Agregar canciones · HU04 Persistencia |
+| 2 | HU05 Quitar canciones · HU06 Renombrar/eliminar · HU07 Estadísticas · HU08 Ordenar · 2 HUs propias |
