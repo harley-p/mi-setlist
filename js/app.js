@@ -6,14 +6,16 @@
 import {
   state, iniciarBusqueda, recibirResultados, registrarError,
   crearPlaylist, existePlaylist, activarPlaylist,
-  agregarCancion, playlistActiva
+  agregarCancion, playlistActiva,
+  restaurar
 } from "./state.js";
 import { buscarCanciones } from "./api.js";
 import { render, mostrarAviso } from "./ui.js";
+import { guardar, cargar } from "./storage.js";
 
 // Contrato: cada cambio de estado termina en guardar() → render(). Siempre ese orden.
 function actualizar() {
-  // HU04 agregará aquí guardar(), antes de render()
+  if (!guardar()) mostrarAviso("⚠️ No se pudo guardar en este navegador.", "error");
   render();
 }
 
@@ -120,4 +122,10 @@ document.querySelector("#resultados").addEventListener("click", function (evento
 // ---------------------------------------------------------
 // Arranque
 // ---------------------------------------------------------
+// HU04 · cargar lo guardado (a prueba de datos dañados) antes del primer render
+const guardado = cargar();
+restaurar(guardado);
+if (guardado.datosDanados) {
+  mostrarAviso("Tus datos guardados estaban dañados: se empezó de cero.", "error");
+}
 render();

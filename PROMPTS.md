@@ -29,3 +29,39 @@ Herramienta: Claude (chat). Cada entrada dice para qué la usé, qué le pedí, 
 - ¿Cobertura completa? Cada una de las 10 funcionalidades tiene una HU dueña; los datos dañados quedaron en HU04.
 
 **Pendiente:** comparar con el enunciado oficial cuando lo tenga.
+
+---
+
+## 2026-12-15 — Sprint 1: implementar HU01 a HU04
+
+**Rol de la IA:** copiloto (construir), en modo interactivo: primero me preguntó y después escribió el código por partes, un archivo por responsabilidad.
+
+**Para qué:** tener el Sprint 1 funcionando, con un commit por HU.
+
+**Prompt:** el mismo pedido de la entrada anterior, con el contrato técnico de los labs (módulos ESM, estado central + `render()`, CRUD inmutable, `guardar()` → `render()`, `try/catch` en `storage.js`, `crypto.randomUUID()`, búsqueda con botón por el límite de ~20 solicitudes por minuto).
+
+**Decisiones que tomé yo (preguntas de la IA):**
+
+| Pregunta | Mi decisión | Por qué |
+|---|---|---|
+| Si agrego una canción que ya está en la playlist, ¿qué pasa? | No se repite: se muestra un aviso | Una playlist con canciones repetidas no tiene sentido para mí |
+| Al pulsar "Agregar", ¿a qué playlist va? | A la playlist **activa** | 1 clic en vez de 2; eliges la playlist una vez y agregas varias |
+
+**Propuestas de la IA que acepté (y que puedo defender):**
+
+| Propuesta | Por qué la acepto |
+|---|---|
+| Buscar solo con botón y desactivarlo mientras carga | La API corta con 403 si haces más de ~20 búsquedas por minuto |
+| Mínimo 2 letras para buscar | Una sola letra trae resultados que no sirven y gasta el límite |
+| Guardar solo las playlists, no la búsqueda | La búsqueda es temporal; al recargar se vuelve a buscar |
+| Nombres de playlist únicos (sin importar mayúsculas) | Evita tener "Road trip" y "road trip" y no saber cuál es cuál |
+| La playlist recién creada queda activa | Es lo más probable que quieras llenar justo después |
+| Los resultados que ya están en la playlist muestran "✓ En la playlist" | Ves antes de hacer clic que ya la agregaste |
+
+**Resultado:** las 4 HUs funcionan y cumplen sus criterios. Lo probé:
+
+- Busqué "Soda Stereo" (resultados), "zzzzz" (vacío) y sin red (error + Reintentar).
+- Creé "Road trip", agregué 2 canciones, recargué y siguen ahí.
+- Dañé el dato en DevTools → la app abre vacía y avisa.
+
+**Lo que aprendí:** `JSON.stringify` convierte las fechas en texto y las clases en objetos sin métodos. Por eso `storage.js` reconstruye con `new Date()` y `new Cancion()` al cargar; si no, `cancion.duracionTexto()` fallaría después de recargar.

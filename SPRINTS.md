@@ -24,3 +24,14 @@
 ## Mi reto técnico principal
 
 La HU que más me intimida es **HU04 (persistencia)** porque al guardar con JSON las fechas se convierten en texto y la clase `Cancion` pierde sus métodos (como `duracionTexto()`). Al cargar tengo que reconstruirlas (`new Date(...)` y `new Cancion(...)`) y, además, sobrevivir a datos dañados sin que la app se rompa. Por eso la dejé dentro del Sprint 1 y no al final.
+
+## Estado real al cierre del Sprint 1
+
+| HU | Prometido | Logrado | Commit |
+|---|---|---|---|
+| HU01 | Búsqueda con estados | ✅ | `feat: HU01 búsqueda con estados de UI` |
+| HU02 | Crear playlists y elegir la activa | ✅ | `feat: HU02 crear playlists y elegir la activa` |
+| HU03 | Agregar canciones sin duplicados | ✅ | `feat: HU03 agregar canciones a la playlist activa` |
+| HU04 | Persistencia + datos dañados | ✅ | `feat: HU04 persistencia en localStorage a prueba de datos dañados` |
+
+El alcance no cambió: el Sprint 2 sigue con HU05–HU08 y mis 2 HUs propias.

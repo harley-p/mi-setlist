@@ -48,3 +48,19 @@ Las 8 HUs con sus criterios de aceptación están en [HISTORIAS.md](HISTORIAS.md
 |---|---|
 | 1 | HU01 Buscar con estados · HU02 Crear playlists · HU03 Agregar canciones · HU04 Persistencia |
 | 2 | HU05 Quitar canciones · HU06 Renombrar/eliminar · HU07 Estadísticas · HU08 Ordenar · 2 HUs propias |
+
+## Cómo se usa (Sprint 1)
+
+1. Escribe un artista o una canción (ej. **Soda Stereo**) y pulsa **Buscar**.
+2. En **Mis playlists**, crea una playlist (ej. **Road trip**): queda activa, resaltada en verde.
+3. Pulsa **+ Agregar** en los resultados: la canción va a la playlist activa. Si ya está, el botón dice **✓ En la playlist**.
+4. Haz clic en otra playlist para cambiar la activa.
+5. Recarga la página: tus playlists siguen ahí.
+
+## Decisiones técnicas
+
+- **Búsqueda con botón, no en cada tecla:** la API acepta ~20 solicitudes por minuto y responde 403 si te pasas. Mientras busca, el botón se desactiva.
+- **"No encontrado" no es "error":** sin coincidencias iTunes responde 200 con `results: []`, y la app lo muestra como estado vacío. El error (sin red o 403) trae un botón **Reintentar**.
+- **Adaptador:** `api.js` traduce `trackName`, `artistName`, `artworkUrl100`… a la clase `Cancion`. El resto de la app no conoce la forma de iTunes.
+- **CRUD inmutable:** agregar crea arrays nuevos con spread y `.map`; los ids de playlist usan `crypto.randomUUID()`.
+- **Persistencia robusta:** `storage.js` envuelve `JSON.parse` en `try/catch`, valida la forma de los datos y reconstruye `Date` y `Cancion` al cargar.

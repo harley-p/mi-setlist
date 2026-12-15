@@ -91,3 +91,12 @@ export function agregarCancion(cancion) {
   );
   return "agregada";
 }
+
+
+// ---------------------------------------------------------
+// HU04 · Reemplazar el estado con lo que se cargó de localStorage
+// ---------------------------------------------------------
+export function restaurar({ playlists, playlistActivaId }) {
+  state.playlists = playlists;
+  state.playlistActivaId = playlistActivaId;
+}

@@ -1,0 +1,72 @@
+// =========================================================
+// Mi Setlist · storage.js — persistencia en localStorage
+// localStorage solo guarda TEXTO: guardar → JSON.stringify · cargar → JSON.parse
+// Todo va en try/catch: los datos guardados pueden estar dañados (contrato).
+// =========================================================
+
+import { state } from "./state.js";
+import { Cancion } from "./models/Cancion.js";
+
+const CLAVE = "mi-setlist";
+
+// Solo se guardan las playlists: la búsqueda es temporal
+export function guardar() {
+  try {
+    const datos = { playlists: state.playlists, playlistActivaId: state.playlistActivaId };
+    localStorage.setItem(CLAVE, JSON.stringify(datos));
+    return true;
+  } catch (error) {
+    console.error("No se pudo guardar:", error);   // almacenamiento lleno o bloqueado
+    return false;
+  }
+}
+
+// Devuelve { playlists, playlistActivaId, datosDanados }. Nunca lanza errores.
+export function cargar() {
+  const vacio = { playlists: [], playlistActivaId: null, datosDanados: false };
+
+  let texto;
+  try {
+    texto = localStorage.getItem(CLAVE);
+  } catch {
+    return vacio;                                  // navegador que bloquea localStorage
+  }
+  if (!texto) return vacio;                        // primera visita
+
+  try {
+    const datos = JSON.parse(texto);
+    if (!Array.isArray(datos?.playlists)) throw new Error("No hay una lista de playlists");
+
+    const playlists = datos.playlists.filter(esPlaylistValida).map(rehidratarPlaylist);
+    // si la activa guardada ya no existe, se activa la primera (o ninguna)
+    const playlistActivaId = playlists.some(playlist => playlist.id === datos.playlistActivaId)
+      ? datos.playlistActivaId
+      : playlists[0]?.id ?? null;
+
+    return { playlists, playlistActivaId, datosDanados: false };
+  } catch (error) {
+    console.warn("Datos guardados dañados, se empieza de cero:", error);
+    return { ...vacio, datosDanados: true };
+  }
+}
+
+function esPlaylistValida(playlist) {
+  return typeof playlist?.id === "string"
+    && typeof playlist?.nombre === "string"
+    && Array.isArray(playlist?.canciones);
+}
+
+// JSON convierte los Date en texto y las clases en objetos planos (sin métodos).
+// Al cargar se reconstruyen: new Date(...) y new Cancion(...).
+function rehidratarPlaylist(playlist) {
+  return {
+    ...playlist,
+    creadaEl: new Date(playlist.creadaEl),
+    canciones: playlist.canciones
+      .filter(cancion => cancion?.id != null && typeof cancion?.titulo === "string")
+      .map(cancion => new Cancion({
+        ...cancion,
+        agregadaEl: cancion.agregadaEl ? new Date(cancion.agregadaEl) : null
+      }))
+  };
+}
